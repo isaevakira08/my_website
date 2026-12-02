@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#a9c8ef">
+<title>Родионова Кира — сайт-визитка</title>
+<style>
+:root{
+  --ink:#20243a; --muted:#66708a; --blue:#a9c9ed; --pink:#f0b5d1;
+  --lilac:#c9b9e8; --glass:rgba(255,255,255,.62); --line:rgba(255,255,255,.8);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;color:var(--ink);
+  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  background:linear-gradient(112deg,#a9c9ed 0%,#c7c0e8 48%,#efb5d0 100%);
+  background-attachment:fixed; line-height:1.6;
+}
+body:before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+  background:radial-gradient(circle at 12% 8%,rgba(255,255,255,.55),transparent 30%),
+             radial-gradient(circle at 90% 78%,rgba(255,255,255,.28),transparent 32%);
+}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+header{padding:22px 0}
+.nav{
+ display:flex;align-items:center;justify-content:space-between;gap:20px;
+ padding:13px 18px;border:1px solid var(--line);border-radius:22px;
+ background:rgba(255,255,255,.38);backdrop-filter:blur(16px);
+}
+.brand{font-weight:800;letter-spacing:.02em}
+.navlinks{display:flex;gap:20px;flex-wrap:wrap;font-size:13px;color:#424a65}
+.navlinks a:hover{color:#a34878}
+.hero{padding:76px 0 62px;display:grid;grid-template-columns:1.35fr .65fr;gap:42px;align-items:center}
+.eyebrow{font-size:12px;letter-spacing:.17em;text-transform:uppercase;color:#596582;font-weight:800}
+h1{font-size:clamp(42px,7vw,78px);line-height:1.02;letter-spacing:-.055em;margin:15px 0 20px}
+.gradient-text{background:linear-gradient(90deg,#4f83b9,#a45c9c,#d66f9a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(17px,2vw,20px);color:#4d5874;max-width:680px}
+.hero-card{
+ padding:28px;border:1px solid var(--line);border-radius:30px;background:var(--glass);
+ box-shadow:0 20px 60px rgba(72,79,125,.12);backdrop-filter:blur(18px);
+}
+.monogram{width:100%;aspect-ratio:1.1;display:grid;place-items:center;border-radius:22px;
+ background:linear-gradient(140deg,rgba(169,201,237,.85),rgba(239,181,208,.85));
+ font-size:clamp(64px,9vw,100px);font-weight:800;letter-spacing:-.08em;color:#fff;text-shadow:0 4px 20px #7f7da866}
+.hero-meta{margin-top:20px;color:var(--muted);font-size:14px}
+.pill{display:inline-flex;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.66);font-size:12px;font-weight:700;color:#5c6681;margin:4px 5px 0 0}
+section{padding:36px 0}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:20px}
+.kicker{font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:#68738e;font-weight:800}
+h2{font-size:clamp(27px,4vw,39px);line-height:1.12;letter-spacing:-.035em;margin:6px 0 0}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
+.card{background:var(--glass);border:1px solid var(--line);border-radius:25px;padding:25px;
+ box-shadow:0 12px 35px rgba(72,79,125,.08);backdrop-filter:blur(16px)}
+.span-7{grid-column:span 7}.span-5{grid-column:span 5}.span-6{grid-column:span 6}.span-12{grid-column:span 12}
+.card h3{margin:0 0 10px;font-size:20px;letter-spacing:-.02em}
+.card p{margin:0;color:#58627d}
+.number{font-size:13px;color:#a05d91;font-weight:800;letter-spacing:.1em;margin-bottom:13px}
+.info-list{display:grid;grid-template-columns:130px 1fr;gap:9px 16px;font-size:14px}
+.info-list span:nth-child(odd){color:#78819a}
+.info-list span:nth-child(even){font-weight:650}
+.quote{font-size:clamp(19px,2.4vw,25px);line-height:1.45;color:#414b68}
+.tags{margin-top:18px}
+.certificate{display:grid;grid-template-columns:1fr .95fr;gap:26px;align-items:center}
+.cert-img{width:100%;display:block;border-radius:14px;box-shadow:0 12px 30px rgba(37,34,60,.18);cursor:zoom-in}
+.cert-caption{font-size:13px;color:#707a93;margin-top:12px}
+.button{display:inline-flex;align-items:center;gap:9px;padding:11px 16px;border-radius:999px;
+ background:#fff;color:#5c6681;font-weight:750;font-size:13px;margin-top:18px;box-shadow:0 5px 18px #6b73901a}
+.button:hover{transform:translateY(-1px)}
+footer{padding:38px 0 55px;text-align:center;color:#66708a;font-size:13px}
+footer strong{color:#46516d}
+#lightbox{position:fixed;inset:0;background:rgba(20,23,39,.88);display:none;align-items:center;justify-content:center;padding:24px;z-index:10}
+#lightbox img{max-width:min(1100px,96vw);max-height:92vh;border-radius:10px}
+#lightbox.show{display:flex}
+@media(max-width:760px){
+ .wrap{width:min(100% - 28px,600px)}.nav{align-items:flex-start;flex-direction:column}.navlinks{gap:10px 15px}
+ .hero{padding:48px 0 32px;grid-template-columns:1fr;gap:24px}.hero-card{max-width:300px}
+ .span-7,.span-5,.span-6{grid-column:span 12}.certificate{grid-template-columns:1fr}
+ .info-list{grid-template-columns:105px 1fr}
+}
+</style>
+</head>
+<body>
+<header class="wrap">
+ <nav class="nav">
+  <a class="brand" href="#top">КИРА РОДИОНОВА</a>
+  <div class="navlinks">
+   <a href="#about">Обо мне</a><a href="#program">Программа</a><a href="#plans">Планы</a><a href="#skills">IT</a><a href="#achievements">Достижения</a>
+  </div>
+ </nav>
+</header>
+<main id="top" class="wrap">
+ <div class="hero">
+  <div>
+   <div class="eyebrow">Студентка ГУАП · группа 4616</div>
+   <h1>Родионова<br><span class="gradient-text">Кира Константиновна</span></h1>
+   <p class="lead">Изучаю прикладную информатику и открываю для себя возможности искусственного интеллекта и науки о данных.</p>
+   <div class="tags"><span class="pill">ГУАП</span><span class="pill">09.03.03 Прикладная информатика</span><span class="pill">Прикладной ИИ и наука о данных</span></div>
+  </div>
+  <aside class="hero-card">
+   <div class="monogram">КР</div>
+   <div class="hero-meta">Личный сайт-портфолио<br><strong>Учиться · исследовать · создавать</strong></div>
+  </aside>
+ </div>
+
+ <section id="about">
+  <div class="section-head"><div><div class="kicker">01 / Знакомство</div><h2>Немного обо мне</h2></div></div>
+  <div class="grid">
+   <article class="card span-7">
+    <h3>Привет! Я Кира.</h3>
+    <p>Я студентка Государственного университета аэрокосмического приборостроения. Сейчас знакомлюсь с миром информационных технологий, развиваю техническое мышление и постепенно формирую профессиональные интересы. Мне важно не только изучать теорию, но и понимать, как знания можно применять на практике.</p>
+   </article>
+   <article class="card span-5">
+    <div class="info-list">
+     <span>ФИО</span><span>Родионова Кира Константиновна</span>
+     <span>Группа</span><span>4616</span>
+     <span>Вуз</span><span>ГУАП</span>
+     <span>Направление</span><span>09.03.03 «Прикладная информатика»</span>
+     <span>Программа</span><span>«Прикладной искусственный интеллект и наука о данных»</span>
+    </div>
+   </article>
+  </div>
+ </section>
+
+ <section id="program">
+  <div class="section-head"><div><div class="kicker">02 / Обучение</div><h2>Как я понимаю программу</h2></div></div>
+  <div class="grid">
+   <article class="card span-12">
+    <p class="quote">Для меня «Прикладной искусственный интеллект и наука о данных» — это программа о том, как превращать информацию в полезные решения с помощью современных технологий.</p>
+    <p style="margin-top:15px">Я представляю её как сочетание программирования, математики, анализа данных и методов искусственного интеллекта. Такое обучение помогает понять, как собирать и обрабатывать данные, находить в них закономерности, создавать модели и использовать их для решения практических задач. Особенно перспективным мне кажется применение ИИ в разных сферах — от бизнеса и медицины до образования и городской среды.</p>
+   </article>
+  </div>
+ </section>
+
+ <section id="choice">
+  <div class="section-head"><div><div class="kicker">03 / Мотивация</div><h2>Почему я выбрала это направление</h2></div></div>
+  <div class="grid">
+   <article class="card span-6">
+    <div class="number">ИНТЕРЕС К ТЕХНОЛОГИЯМ</div>
+    <h3>Профессия будущего</h3>
+    <p>Меня привлекает возможность работать в быстро развивающейся сфере, где постоянно появляются новые инструменты и задачи. Искусственный интеллект и анализ данных уже меняют привычные процессы, и мне хочется разобраться, как устроены эти технологии.</p>
+   </article>
+   <article class="card span-6">
+    <div class="number">ВОЗМОЖНОСТЬ РАЗВИВАТЬСЯ</div>
+    <h3>Теория и практика</h3>
+    <p>В этой программе мне интересно сочетание логики, творчества и практического применения знаний. Я хочу получить фундаментальную базу, попробовать разные направления IT и постепенно найти область, в которой смогу реализовать себя.</p>
+   </article>
+  </div>
+ </section>
+
+ <section id="plans">
+  <div class="section-head"><div><div class="kicker">04 / Будущее</div><h2>Мои профессиональные планы</h2></div></div>
+  <div class="grid">
+   <article class="card span-12">
+    <h3>От первых шагов — к собственным проектам</h3>
+    <p>В ближайшие годы я хочу укрепить знания в программировании, математике и работе с данными, научиться пользоваться профессиональными инструментами и попробовать себя в учебных и командных проектах. В перспективе мне интересно развиваться в сфере искусственного интеллекта и анализа данных — например, в направлении разработки интеллектуальных решений или аналитики. Для меня важная цель — стать специалистом, который умеет не только работать с технологиями, но и понимать, какую реальную задачу они помогают решить.</p>
+   </article>
+  </div>
+ </section>
+
+ <section id="skills">
+  <div class="section-head"><div><div class="kicker">05 / Развитие</div><h2>Мои интересы и навыки в IT</h2></div></div>
+  <div class="grid">
+   <article class="card span-6">
+    <h3>Мои знания сейчас</h3>
+    <p>На данный момент я владею Python на базовом уровне и знакома с основами HTML. Пока мой опыт связан преимущественно с заданиями в рамках учебной программы: самостоятельных полноценных проектов я ещё не создавала. Сейчас я постепенно формирую фундамент и учусь применять знания на практике.</p>
+   </article>
+   <article class="card span-6">
+    <h3>Чему хочу научиться</h3>
+    <p>В первую очередь я хочу углубить знания Python и лучше разобраться в HTML. В дальнейшем планирую попробовать JavaScript или другой язык программирования — пока я открыта к разным вариантам и хочу определиться с направлением в процессе обучения.</p>
+   </article>
+   <article class="card span-12">
+    <h3>Куда хочу развиваться</h3>
+    <p>Мне интересно глубже погрузиться в программирование и в дальнейшем совмещать его с искусственным интеллектом. Хочу научиться создавать собственные проекты, разбираться в принципах работы AI-инструментов и применять их для решения реальных задач. Пока я только в начале этого пути, но настроена постоянно учиться, экспериментировать и развивать свои навыки.</p>
+   </article>
+  </div>
+ </section>
+
+ <section id="achievements">
+  <div class="section-head"><div><div class="kicker">06 / Опыт и события</div><h2>Мои достижения</h2></div></div>
+  <div class="card certificate">
+   <div>
+    <div class="number">27 ОКТЯБРЯ 2026 · САНКТ-ПЕТЕРБУРГ</div>
+    <h3>Экскурсия в IT-компанию Neoflex</h3>
+    <p>Приняла участие в экскурсии в IT-компанию Neoflex — партнёра Института № 4 ГУАП. Это возможность ближе познакомиться с IT-индустрией, узнать о работе компании и увидеть, как университетское образование связано с профессиональной средой.</p>
+    <p class="cert-caption">Сертификат участника экскурсии. Организаторы: ГУАП, Институт информационных технологий и программирования и Neoflex.</p>
+    <a class="button" href="certificate.png" download="Сертификат_Neoflex_Родионова_Кира.png">↓ Сохранить сертификат</a>
+   </div>
+   <div>
+    <img class="cert-img" src="certificate.png" alt="Сертификат участника экскурсии в компанию Neoflex" onclick="document.getElementById('lightbox').classList.add('show')">
+    <div class="cert-caption">Нажми на сертификат, чтобы увеличить.</div>
+   </div>
+  </div>
+ </section>
+</main>
+<footer class="wrap">
+ <strong>Родионова Кира Константиновна</strong><br>
+ ГУАП · 09.03.03 «Прикладная информатика» · группа 4616<br>
+ <span>Сайт-визитка · Лабораторная работа № 7</span>
+</footer>
+<div id="lightbox" onclick="this.classList.remove('show')"><img src="certificate.png" alt="Сертификат Neoflex"></div>
+</body>
+</html>
